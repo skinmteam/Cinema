@@ -1,13 +1,29 @@
-# Cinema — complemento para Kodi
+# Cinema Repository para Kodi
 
-Complemento de vídeo **plugin.video.cinema** para Kodi. Esta versão permite navegar pelos filmes e episódios cadastrados na biblioteca local do Kodi.
+Este repositório publica complementos do Kodi. O primeiro pacote será a skin **Vesper Sterling**.
 
-## Instalação
-1. Baixe o ZIP do complemento.
-2. No Kodi, acesse **Configurações → Add-ons → Instalar a partir de um arquivo ZIP**.
-3. Se necessário, habilite fontes desconhecidas e selecione o ZIP.
-4. Abra **Add-ons → Add-ons de vídeo → Cinema**.
+## Onde a skin aparece no Kodi
 
-Compatível com Kodi/Python 3 (Kodi 19 ou mais recente). Não inclui nem fornece conteúdo de terceiros: utiliza a biblioteca local configurada no Kodi.
+Depois de instalar o ZIP `repository.cinema`, abra:
 
-Código-fonte: https://github.com/skinmteam/Cinema
+**Add-ons → Instalar do repositório → Cinema Repository → Aparência e comportamento (Look and feel) → Skins → Vesper Sterling.**
+
+A classificação é feita pelo próprio Kodi: o manifesto da skin declara a extensão `xbmc.gui.skin`. O repositório não inventa nem força a categoria.
+
+## Skin recebida
+
+- Nome: Vesper Sterling
+- ID: `skin.vespersterling`
+- Versão recebida: `0.9.0`
+- Compatibilidade declarada: `xbmc.gui 5.17.0` (Kodi 21 Omega)
+- Dependência externa declarada: `plugin.video.themoviedb.helper` (TMDb Helper)
+
+O Kodi resolve as dependências declaradas em `addon.xml` a partir dos repositórios habilitados. O TMDb Helper está disponível no repositório oficial Kodi para Omega, por isso não é necessário manter uma cópia desatualizada dentro do Cinema.
+
+## Como publicar e atualizar
+
+O workflow em `.github/workflows/package.yml` cria o catálogo `addons.xml`, o checksum e os ZIPs no formato esperado pelo Kodi sempre que um novo pacote for enviado para `packages/`.
+
+O ZIP da Vesper Sterling precisa estar em `packages/skin.vespersterling-0.9.0-Kodi21.zip` no GitHub para que o workflow consiga publicá-lo. Também é necessário habilitar GitHub Pages com origem **GitHub Actions** em Settings → Pages.
+
+URL do repositório: https://skinmteam.github.io/Cinema/
