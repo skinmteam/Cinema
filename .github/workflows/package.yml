@@ -1,0 +1,21 @@
+name: Build Cinema Kodi ZIP
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package Kodi add-on
+        run: |
+          cd plugin.video.cinema
+          zip -r ../plugin.video.cinema-1.0.0.zip addon.xml main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin.video.cinema-1.0.0
+          path: plugin.video.cinema-1.0.0.zip
+          retention-days: 30
