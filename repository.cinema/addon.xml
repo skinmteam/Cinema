@@ -12,6 +12,7 @@
     <summary lang="pt_BR">Repositório Cinema para Kodi</summary>
     <description lang="pt_BR">Skins e complementos organizados por categoria, com catálogo e atualização pelo Kodi.</description>
     <platform>all</platform>
+    <icon>https://skinmteam.github.io/Cinema/icon.svg</icon>
     <license>MIT</license>
     <website>https://github.com/skinmteam/Cinema</website>
     <source>https://github.com/skinmteam/Cinema</source>
