@@ -2,7 +2,7 @@
 <window><defaultcontrol always="true">50</defaultcontrol><controls>
   <include>CinemaBackground</include><include>CinemaHeader</include>
   <control type="label"><left>84</left><top>142</top><width>1600</width><height>62</height><label>$INFO[Container.FolderName]</label><font>font_title</font><textcolor>FFFFFFFF</textcolor></control>
-  <control type="list" id="50"><left>84</left><top>224</top><width>1752</width><height>780</height><orientation>vertical</orientation><pagecontrol>60</pagecontrol><scrolltime>250</scrolltime>
+  <control type="list" id="50"><left>84</left><top>224</top><width>1752</width><height>780</height><orientation>vertical</orientation><scrolltime>250</scrolltime>
     <itemlayout height="88"><control type="image"><left>0</left><top>4</top><width>78</width><height>78</height><texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>keep</aspectratio></control><control type="label"><left>100</left><top>0</top><width>1300</width><height>88</height><label>$INFO[ListItem.Label]</label><font>font_button</font><textcolor>FFE5E5ED</textcolor><aligny>center</aligny></control></itemlayout>
     <focusedlayout height="88"><control type="image"><left>0</left><top>4</top><width>78</width><height>78</height><texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>keep</aspectratio></control><control type="label"><left>100</left><top>0</top><width>1300</width><height>88</height><label>$INFO[ListItem.Label]</label><font>font_button</font><textcolor>FFFFFFFF</textcolor><aligny>center</aligny></control></focusedlayout>
   </control>
