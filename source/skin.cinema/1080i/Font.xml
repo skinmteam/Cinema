@@ -1,2 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<fontset id="Cinema" unicode="true"><font><name>Roboto-Regular.ttf</name><size>22</size><style>normal</style></font></fontset>
+<fontset id="Default" unicode="true">
+  <font><name>font_title</name><filename>Roboto-Bold.ttf</filename><size>46</size></font>
+  <font><name>font_subtitle</name><filename>Roboto-Medium.ttf</filename><size>30</size></font>
+  <font><name>font_button</name><filename>Roboto-Medium.ttf</filename><size>22</size></font>
+  <font><name>font_small</name><filename>Roboto-Regular.ttf</filename><size>18</size></font>
+  <font><name>font_text</name><filename>Roboto-Regular.ttf</filename><size>24</size></font>
+</fontset>
