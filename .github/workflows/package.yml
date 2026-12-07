@@ -19,8 +19,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Initialize SHA-256 Git workspace
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" init --object-format=sha256
       - name: Checkout latest main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: main
       - name: Build Kodi repository catalog
@@ -28,7 +32,7 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: site
   deploy:
