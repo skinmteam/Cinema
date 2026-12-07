@@ -67,9 +67,9 @@ def main():
         archive.writestr("repository.cinema/addon.xml", repo_manifest)
     shutil.copy2(repo_zip, SITE / repo_zip.name)
 
-    master = b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\\n<addons>\\n'
-    master += b"\\n".join(manifests)
-    master += b"\\n</addons>\\n"
+    master = b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<addons>\n'
+    master += b"\n".join(manifests)
+    master += b"\n".join(manifests)
     (SITE / "addons.xml").write_bytes(master)
     (SITE / "addons.xml.md5").write_text(hashlib.md5(master).hexdigest(), encoding="ascii")
 
