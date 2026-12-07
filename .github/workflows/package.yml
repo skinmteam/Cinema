@@ -18,14 +18,29 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      has_packages: ${{ steps.detect.outputs.has_packages }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check whether add-on ZIPs are present
+        id: detect
+        shell: bash
+        run: |
+          if compgen -G "packages/*.zip" > /dev/null; then
+            echo "has_packages=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_packages=false" >> "$GITHUB_OUTPUT"
+            echo "No add-on ZIP in packages/. The repository will be published after the first package is uploaded."
+          fi
       - name: Build Kodi repository catalog
+        if: steps.detect.outputs.has_packages == 'true'
         run: python3 tools/build_repository.py
       - uses: actions/upload-pages-artifact@v3
+        if: steps.detect.outputs.has_packages == 'true'
         with:
           path: site
   deploy:
+    if: needs.build.outputs.has_packages == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
