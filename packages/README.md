@@ -1,8 +1,8 @@
-# Pacotes para o Cinema Repository
+# Pacotes do Cinema Repository
 
-Adicione aqui os ZIPs completos dos add-ons que serão listados no Kodi.
+Coloque nesta pasta os ZIPs completos dos complementos que serão publicados no Kodi.
 
-Para a Vesper Sterling, envie o arquivo enviado ao projeto:
+Para a primeira skin, adicione:
 `skin.vespersterling-0.9.0-Kodi21.zip`
 
-Mantenha a estrutura interna do ZIP (pasta raiz `skin.vespersterling/`) e o `addon.xml` original. O workflow gera o nome de pacote padrão `skin.vespersterling-0.9.0.zip`, o catálogo e o checksum.
+Não altere o conteúdo interno: ele precisa conter a pasta raiz `skin.vespersterling/` e o `addon.xml` original. O gerador lê o ID e a versão do manifesto e publica o arquivo com o nome padrão do Kodi.
