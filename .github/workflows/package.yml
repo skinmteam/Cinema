@@ -1,21 +1,49 @@
-name: Build Cinema Kodi ZIP
+name: Publish Cinema Kodi repository
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
 jobs:
-  package:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Package Kodi add-on
+      - name: Build Kodi addon and repository indexes
         run: |
-          cd plugin.video.cinema
-          zip -r ../plugin.video.cinema-1.0.0.zip addon.xml main.py
-      - uses: actions/upload-artifact@v4
+          mkdir -p site
+          zip -r site/plugin.video.cinema-1.0.0.zip plugin.video.cinema
+          mkdir -p site/repository.cinema
+          cp repository.cinema/addon.xml site/repository.cinema/addon.xml
+          zip -r site/repository.cinema-1.0.0.zip site/repository.cinema
+          python3 - <<'PY'
+          import hashlib, pathlib, xml.etree.ElementTree as ET
+          root = ET.Element("addons")
+          for p in pathlib.Path(".").glob("plugin.*/addon.xml"):
+              root.append(ET.parse(p).getroot())
+          out = ET.tostring(root, encoding="UTF-8", xml_declaration=True)
+          pathlib.Path("site/addons.xml").write_bytes(out)
+          pathlib.Path("site/addons.xml.md5").write_text(hashlib.md5(out).hexdigest(), encoding="utf-8")
+          pathlib.Path("site/index.html").write_text(
+            '<!doctype html><html><head><meta charset="utf-8"><title>Cinema Kodi Repository</title></head>'
+            '<body><h1>Cinema Kodi Repository</h1><a href="repository.cinema-1.0.0.zip">Baixar ZIP do repositório</a></body></html>',
+            encoding="utf-8")
+          PY
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: plugin.video.cinema-1.0.0
-          path: plugin.video.cinema-1.0.0.zip
-          retention-days: 30
+          path: site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
