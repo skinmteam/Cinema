@@ -73,44 +73,14 @@ def main():
     (SITE / "addons.xml").write_bytes(master)
     (SITE / "addons.xml.md5").write_text(hashlib.md5(master).hexdigest(), encoding="ascii")
 
-    rows = []
-    for addon_id, name, version, dependencies in published:
-        deps = ", ".join(dependencies) if dependencies else "nenhuma"
-        rows.append(f"<article class='addon'><h2>{name}</h2><p><code>{addon_id}</code> · versão {version}</p><p class='deps'>Dependências: {deps}</p></article>")
-    if not rows:
-        rows.append("<article class='addon'><h2>Skin ainda não publicada</h2><p>O instalador do repositório já está disponível. A skin aparecerá aqui e no Kodi assim que o ZIP for adicionado ao pacote de publicação.</p></article>")
-    html = """<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cinema Repository · Kodi</title>
-<style>
-:root{color-scheme:dark;background:#07111f;color:#eef6ff;font:16px system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#12365b 0,#07111f 60%);min-height:100vh}
-main{max-width:850px;margin:auto;padding:clamp(22px,5vw,56px) 20px}
-header{padding:28px 0 22px}.muted{color:#9eb5cc}
-h1{font-size:clamp(32px,6vw,52px);margin:8px 0;color:#fff}
-h2{margin:0 0 10px;font-size:22px}p{line-height:1.65}
-.brand{color:#54c8ff;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.panel{border:1px solid #244766;background:#0c1e31;border-radius:20px;padding:24px;margin:18px 0}
-.btn{display:inline-block;margin:12px 0 0;padding:14px 22px;border-radius:12px;background:#16a8e0;color:#041321;font-weight:800;text-decoration:none}
-code{color:#8fddff}.steps{padding-left:22px;line-height:1.9}.addon{border-top:1px solid #244766;padding:18px 0}.deps{color:#9eb5cc;font-size:14px}
-footer{padding:24px 0;color:#8ca4bc;font-size:13px}
-</style>
-</head>
-<body><main>
-<header><div class="brand">Cinema · Kodi Add-on Repository</div><h1>Suas skins no Kodi.</h1>
-<p class="muted">Repositório de complementos com instalação e atualização pelo próprio Kodi.</p>
-<a class="btn" href="repository.cinema-\${repo_version}.zip">Baixar ZIP do repositório</a></header>
-<section class="panel"><h2>Como instalar</h2>
-<ol class="steps"><li>No Kodi, abra <b>Configurações → Gestor de arquivos → Adicionar origem</b>.</li>
-<li>Informe <code>https://skinmteam.github.io/Cinema/</code> e nomeie como <b>Cinema</b>.</li>
-<li>Vá a <b>Add-ons → Instalar a partir de um arquivo ZIP</b> e escolha o ZIP baixado.</li>
-<li>Abra <b>Instalar do repositório → Cinema Repository → Aparência e comportamento → Skins</b>.</li></ol></section>
-<section class="panel"><h2>Catálogo</h2>\${"".join(rows)}</section>
-<section class="panel"><h2>Atualizações</h2><p>Quando uma nova versão do complemento for publicada no catálogo, o Kodi poderá oferecer a atualização conforme as configurações de atualização de add-ons.</p></section>
-<footer>Projeto Cinema Repository · skinmteam · <a href="https://github.com/skinmteam/Cinema" style="color:#8fddff">Código-fonte no GitHub</a></footer>
-</main></body></html>"""
+    # GitHub Pages has no automatic directory index. Show the ZIP link plainly.
+    html = (
+        '<!doctype html><html><head><meta charset="utf-8">'
+        '<title>Index of /Cinema/</title></head><body>'
+        f'<a href="repository.cinema-{repo_version}.zip">'
+        f'repository.cinema-{repo_version}.zip</a>'
+        '</body></html>'
+    )
     (SITE / "index.html").write_text(html, encoding="utf-8")
     print("Add-ons publicados:", ", ".join(item[0] for item in published) if published else "(nenhum; repositório inicial)")
 
