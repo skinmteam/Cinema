@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window><defaultcontrol always="true">11</defaultcontrol><controls>
+  <include>CinemaBackground</include>
+  <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><colordiffuse>66000000</colordiffuse></control>
+  <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>white.png</texture><colordiffuse>CC080A10</colordiffuse></control>
+  <control type="label"><left>92</left><top>84</top><width>1250</width><height>90</height><label>$INFO[ListItem.Label]</label><font>font_title</font><textcolor>FFFFFFFF</textcolor></control>
+  <control type="label"><left>92</left><top>184</top><width>1200</width><height>50</height><label>$INFO[ListItem.Year] • $INFO[ListItem.Duration]</label><font>font_subtitle</font><textcolor>FFB99AFF</textcolor></control>
+  <control type="image"><left>92</left><top>270</top><width>390</width><height>570</height><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio></control>
+  <control type="textbox"><left>530</left><top>280</top><width>1180</width><height>360</height><label>$INFO[ListItem.Plot]</label><font>font_text</font><textcolor>FFE5E5ED</textcolor></control>
+  <control type="label"><left>530</left><top>650</top><width>1100</width><height>50</height><label>$INFO[ListItem.Genre]</label><font>font_small</font><textcolor>FFB8B9C5</textcolor></control>
+  <control type="button" id="11"><left>530</left><top>760</top><width>260</width><height>68</height><label>REPRODUZIR</label><font>font_button</font><texturefocus colordiffuse="FF7047EB">white.png</texturefocus><texturenofocus colordiffuse="FF252632">white.png</texturenofocus><onclick>PlayMedia($INFO[ListItem.FileNameAndPath])</onclick><onright>12</onright></control>
+  <control type="button" id="12"><left>810</left><top>760</top><width>260</width><height>68</height><label>MARCAR VISTO</label><font>font_button</font><texturefocus colordiffuse="FF7047EB">white.png</texturefocus><texturenofocus colordiffuse="FF252632">white.png</texturenofocus><onclick>Action(ToggleWatched)</onclick><onleft>11</onleft><onright>13</onright></control>
+  <control type="button" id="13"><left>1090</left><top>760</top><width>260</width><height>68</height><label>MINHA LISTA</label><font>font_button</font><texturefocus colordiffuse="FF7047EB">white.png</texturefocus><texturenofocus colordiffuse="FF252632">white.png</texturenofocus><onclick>Action(AddToFavorites)</onclick><onleft>12</onleft></control>
+</controls></window>

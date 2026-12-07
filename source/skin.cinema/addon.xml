@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="skin.cinema" name="Cinema" version="0.1.0" provider-name="skinmteam">
+  <requires>
+    <import addon="xbmc.gui" version="5.15.0"/>
+    <import addon="plugin.video.themoviedb.helper" version="5.2.0" optional="true"/>
+  </requires>
+  <extension point="xbmc.gui.skin" defaultresolution="1080i" defaultresolutionwide="1080i" defaultresolutionvertical="1080i">
+    <resolutions><resolution id="1" width="1920" height="1080" aspect="16:9" default="true">1080i</resolution></resolutions>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="pt_BR">Cinema — skin cinematográfica para Kodi</summary>
+    <description lang="pt_BR">Interface de mídia com navegação por hubs, widgets, bibliotecas de filmes e séries, detalhes e controles de reprodução. Projeto independente com identidade Cinema.</description>
+    <platform>all</platform><license>MIT</license>
+    <website>https://github.com/skinmteam/Cinema</website><source>https://github.com/skinmteam/Cinema</source>
+    <news>Primeira base funcional Cinema 0.1.0.</news>
+  </extension>
+</addon>

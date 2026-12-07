@@ -3,9 +3,11 @@ on:
   push:
     branches: [main]
     paths:
+      - "source/skin.cinema/**"
       - "packages/**"
       - "repository.cinema/**"
-      - "tools/build_repository.py"
+      - "tools/**"
+      - "README.md"
       - ".github/workflows/package.yml"
   workflow_dispatch:
 permissions:
@@ -23,6 +25,12 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build and validate Cinema skin ZIP
+        run: python3 tools/build_skin.py
       - name: Build Kodi repository catalog
         run: python3 tools/build_repository.py
       - name: Enable and configure GitHub Pages

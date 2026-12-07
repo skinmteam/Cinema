@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window><defaultcontrol always="true">21</defaultcontrol><controls>
+  <control type="image"><left>0</left><top>760</top><width>1920</width><height>320</height><texture>white.png</texture><colordiffuse>DD080A10</colordiffuse></control>
+  <control type="label"><left>80</left><top>790</top><width>1400</width><height>56</height><label>$INFO[Player.Title]</label><font>font_subtitle</font><textcolor>FFFFFFFF</textcolor></control>
+  <control type="label"><left>80</left><top>850</top><width>1600</width><height>40</height><label>$INFO[Player.Time] / $INFO[Player.Duration]</label><font>font_small</font><textcolor>FFB8B9C5</textcolor></control>
+  <control type="progress"><left>80</left><top>900</top><width>1760</width><height>10</height><info>Player.Progress</info><texturebg colordiffuse="FF363743">white.png</texturebg><midtexture colordiffuse="FF8B5CF6">white.png</midtexture></control>
+  <control type="button" id="20"><left>80</left><top>940</top><width>180</width><height>62</height><label>ANTERIOR</label><font>font_button</font><onclick>PlayerControl(Previous)</onclick><onright>21</onright></control>
+  <control type="button" id="21"><left>270</left><top>940</top><width>180</width><height>62</height><label>PLAY / PAUSA</label><font>font_button</font><onclick>PlayerControl(Play)</onclick><onleft>20</onleft><onright>22</onright></control>
+  <control type="button" id="22"><left>460</left><top>940</top><width>180</width><height>62</height><label>PRÓXIMO</label><font>font_button</font><onclick>PlayerControl(Next)</onclick><onleft>21</onleft><onright>23</onright></control>
+  <control type="button" id="23"><left>650</left><top>940</top><width>180</width><height>62</height><label>PARAR</label><font>font_button</font><onclick>PlayerControl(Stop)</onclick><onleft>22</onleft></control>
+</controls></window>

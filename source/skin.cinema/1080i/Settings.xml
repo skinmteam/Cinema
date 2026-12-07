@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window><defaultcontrol always="true">2</defaultcontrol><controls><include>CinemaBackground</include><include>CinemaHeader</include>
+  <control type="label"><left>84</left><top>150</top><width>1500</width><height>70</height><label>CONFIGURAÇÕES DO KODI</label><font>font_title</font><textcolor>FFFFFFFF</textcolor></control>
+  <control type="list" id="2"><left>84</left><top>250</top><width>1600</width><height>700</height><itemlayout height="72"><control type="label"><left>24</left><width>1400</width><height>72</height><label>$INFO[ListItem.Label]</label><font>font_button</font><textcolor>FFE5E5ED</textcolor><aligny>center</aligny></control></itemlayout><focusedlayout height="72"><control type="label"><left>24</left><width>1400</width><height>72</height><label>$INFO[ListItem.Label]</label><font>font_button</font><textcolor>FFFFFFFF</textcolor><aligny>center</aligny></control></focusedlayout></control>
+</controls></window>

@@ -1,8 +1,8 @@
-# Pacotes do Cinema Repository
+# Pacotes
 
-Coloque nesta pasta os ZIPs completos dos complementos que serão publicados no Kodi.
+Os ZIPs são construídos automaticamente pelo workflow; não envie ZIP manualmente.
 
-Para a primeira skin, adicione:
-`skin.vespersterling-0.9.0-Kodi21.zip`
+1. `tools/build_skin.py` valida e gera `skin.cinema-<versão>-Kodi.zip`.
+2. `tools/build_repository.py` publica o pacote no catálogo Pages, gerando `addons.xml` e MD5.
 
-Não altere o conteúdo interno: ele precisa conter a pasta raiz `skin.vespersterling/` e o `addon.xml` original. O gerador lê o ID e a versão do manifesto e publica o arquivo com o nome padrão do Kodi.
+Origem: `source/skin.cinema/`.

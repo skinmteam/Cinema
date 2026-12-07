@@ -1,0 +1,5 @@
+Cinema 0.1.0
+- Primeira estrutura da skin.
+- Home cinematográfica com navegação e widgets de biblioteca.
+- Biblioteca de vídeos e OSD inicial.
+- Base preparada para ampliação e testes de compatibilidade.
