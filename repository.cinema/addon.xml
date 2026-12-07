@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.cinema" name="Cinema Repository" version="1.0.0" provider-name="skinmteam">
-  <extension point="xbmc.addon.repository" name="Cinema Add-on Repository">
+<addon id="repository.cinema" name="Cinema Repository" version="1.0.1" provider-name="skinmteam">
+  <extension point="xbmc.addon.repository" name="Cinema Repository">
     <dir>
       <info compressed="false">https://skinmteam.github.io/Cinema/addons.xml</info>
       <checksum>https://skinmteam.github.io/Cinema/addons.xml.md5</checksum>
       <datadir zip="true">https://skinmteam.github.io/Cinema/</datadir>
+      <hashes>false</hashes>
     </dir>
   </extension>
   <extension point="xbmc.addon.metadata">
-    <summary lang="pt_BR">Repositório oficial de complementos Cinema para Kodi</summary>
-    <description lang="pt_BR">Recebe o catálogo e as atualizações dos add-ons publicados no projeto Cinema.</description>
+    <summary lang="pt_BR">Repositório Cinema para Kodi</summary>
+    <description lang="pt_BR">Skins e complementos organizados por categoria, com catálogo e atualização pelo Kodi.</description>
     <platform>all</platform>
     <license>MIT</license>
     <website>https://github.com/skinmteam/Cinema</website>
