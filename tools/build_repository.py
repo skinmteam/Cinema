@@ -69,7 +69,7 @@ def main():
 
     master = b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<addons>\n'
     master += b"\n".join(manifests)
-    master += b"\n".join(manifests)
+    master += b"\n</addons>\n"
     (SITE / "addons.xml").write_bytes(master)
     (SITE / "addons.xml.md5").write_text(hashlib.md5(master).hexdigest(), encoding="ascii")
 
