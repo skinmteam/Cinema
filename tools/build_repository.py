@@ -37,11 +37,7 @@ def main():
     manifests = [repo_manifest]
     published = []
 
-    packages = sorted(PACKAGES.glob("*.zip"))
-    if not packages:
-        raise SystemExit("No add-on ZIPs found. Add the Vesper Sterling ZIP to packages/ first.")
-
-    for package in packages:
+    for package in sorted(PACKAGES.glob("*.zip")):
         with ZipFile(package) as archive:
             root, prefix, addon_id, version = read_addon_manifest(archive)
             if addon_id == "repository.cinema":
@@ -71,9 +67,9 @@ def main():
         archive.writestr("repository.cinema/addon.xml", repo_manifest)
     shutil.copy2(repo_zip, SITE / repo_zip.name)
 
-    master = b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<addons>\n'
-    master += b"\n".join(manifests)
-    master += b"\n</addons>\n"
+    master = b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\\n<addons>\\n'
+    master += b"\\n".join(manifests)
+    master += b"\\n</addons>\\n"
     (SITE / "addons.xml").write_bytes(master)
     (SITE / "addons.xml.md5").write_text(hashlib.md5(master).hexdigest(), encoding="ascii")
 
@@ -81,11 +77,14 @@ def main():
     for addon_id, name, version, dependencies in published:
         deps = ", ".join(dependencies) if dependencies else "nenhuma"
         rows.append(f"<li><b>{name}</b> — {addon_id} {version}<br><small>Dependências: {deps}</small></li>")
+    if not rows:
+        rows.append("<li>Ainda não há add-ons publicados. O ZIP da skin será listado aqui após ser enviado para a pasta packages/.</li>")
     html = ("<!doctype html><html lang='pt-BR'><meta charset='utf-8'><title>Cinema Repository</title>"
             "<body><h1>Cinema Repository</h1><p>Repositório para Kodi.</p><ul>"
-            + "".join(rows) + "</ul></body></html>")
+            + "".join(rows) + "</ul><p><a href='repository.cinema-"
+            + repo_version + ".zip'>Instalador do Cinema Repository</a></p></body></html>")
     (SITE / "index.html").write_text(html, encoding="utf-8")
-    print("Add-ons publicados:", ", ".join(item[0] for item in published))
+    print("Add-ons publicados:", ", ".join(item[0] for item in published) if published else "(nenhum; repositório inicial)")
 
 if __name__ == "__main__":
     main()
