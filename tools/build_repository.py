@@ -35,11 +35,12 @@ def read_addon_manifest(archive):
             f"{archive.filename}: top folder must be '{addon_id}/', got '{parent}/'"
         )
 
-    # Kodi classifies skins by this extension point in the add-on manifest.
     if root.find("./extension[@point='xbmc.gui.skin']") is not None:
-        return root, parent, addon_id, version, "skin"
+        addon_type = "skin"
+    else:
+        addon_type = "addon"
 
-    return root, parent, addon_id, version, "addon"
+    return root, parent, addon_id, version, addon_type
 
 
 def main():
@@ -50,15 +51,14 @@ def main():
     repo_root = ET.parse(REPOSITORY_XML).getroot()
     repo_version = repo_root.attrib["version"]
 
-    # Keep a declaration for the standalone repository add-on manifest,
-    # but NEVER embed XML declarations inside the <addons> document.
+    # The standalone repository manifest keeps its declaration.
     repo_manifest = ET.tostring(
         repo_root, encoding="utf-8", xml_declaration=True
     )
-    repo_catalog_entry = ET.tostring(
-        repo_root, encoding="utf-8", xml_declaration=False
-    )
-    catalog_entries = [repo_catalog_entry]
+    # Embedded add-on entries must NOT contain XML declarations.
+    catalog_entries = [
+        ET.tostring(repo_root, encoding="utf-8", xml_declaration=False)
+    ]
     published = []
 
     packages = sorted(PACKAGES.glob("*.zip"))
@@ -104,34 +104,31 @@ def main():
     shutil.copy2(repo_zip, SITE / repo_zip.name)
 
     master = (
-        b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\\n'
-        b"<addons>\\n"
-        + b"\\n".join(catalog_entries)
-        + b"\\n</addons>\\n"
+        b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+        b"<addons>\n"
+        + b"\n".join(catalog_entries)
+        + b"\n</addons>\n"
     )
 
-    # Fail the build if the generated master file is not a single valid XML document.
     parsed_master = ET.fromstring(master)
     if parsed_master.tag != "addons":
         raise ValueError("Generated addons.xml has an invalid root element.")
 
-    skin_entries = [
-        item for item in published if item[2] == "skin"
-    ]
+    skin_entries = [item for item in published if item[2] == "skin"]
     if packages and not skin_entries:
-        raise ValueError("No skin add-on found: expected an xbmc.gui.skin extension.")
+        raise ValueError(
+            "No skin add-on found: expected an xbmc.gui.skin extension."
+        )
 
     (SITE / "addons.xml").write_bytes(master)
     (SITE / "addons.xml.md5").write_text(
         hashlib.md5(master).hexdigest(), encoding="ascii"
     )
 
-    # Publish the repository icon at the URL advertised by repository.cinema/addon.xml.
     source_icon = ROOT / "icon.svg"
     if source_icon.exists():
         shutil.copy2(source_icon, SITE / "icon.svg")
 
-    # GitHub Pages has no automatic directory index; expose the repository ZIP clearly.
     (SITE / "index.html").write_text(
         '<!doctype html><html><head><meta charset="utf-8">'
         '<title>Index of /Cinema/</title></head><body>'
@@ -143,8 +140,10 @@ def main():
 
     print(
         "Add-ons publicados:",
-        ", ".join(f"{addon_id} {version} ({kind})" for addon_id, version, kind, _ in published)
-        if published else "(nenhum; repositório inicial)",
+        ", ".join(
+            f"{addon_id} {version} ({kind})"
+            for addon_id, version, kind, _ in published
+        ) if published else "(nenhum; repositório inicial)",
     )
     print(f"addons.xml válido; skins no catálogo: {len(skin_entries)}")
 
