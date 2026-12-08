@@ -43,6 +43,31 @@ def read_addon_manifest(archive):
     return root, parent, addon_id, version, addon_type
 
 
+def version_key(version):
+    try:
+        parts = tuple(int(part) for part in version.split("."))
+    except ValueError as error:
+        raise ValueError(f"Add-on version must be numeric semantic version: {version}") from error
+    if len(parts) != 3:
+        raise ValueError(f"Add-on version must be major.minor.patch: {version}")
+    return parts
+
+
+def latest_packages():
+    selected = {}
+    for package in sorted(PACKAGES.glob("*.zip")):
+        with ZipFile(package) as archive:
+            _, _, addon_id, version, _ = read_addon_manifest(archive)
+        current = selected.get(addon_id)
+        if current is None or version_key(version) > version_key(current[1]):
+            selected[addon_id] = (package, version)
+        elif version_key(version) == version_key(current[1]) and package != current[0]:
+            raise ValueError(
+                f"Multiple ZIPs for {addon_id} have version {version}; keep only one package."
+            )
+    return [item[0] for item in selected.values()]
+
+
 def main():
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -61,7 +86,7 @@ def main():
     ]
     published = []
 
-    packages = sorted(PACKAGES.glob("*.zip"))
+    packages = latest_packages()
     for package in packages:
         with ZipFile(package) as archive:
             root, prefix, addon_id, version, addon_type = read_addon_manifest(archive)
